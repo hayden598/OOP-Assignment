@@ -14,6 +14,23 @@ public class Patron {
     private final List<Book> books = new ArrayList<>();
     
     // TODO: implement constructor here
+
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public List<Book> getBooks() {
+        return books;
+    }
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
