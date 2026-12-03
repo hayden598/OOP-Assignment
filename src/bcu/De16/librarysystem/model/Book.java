@@ -58,6 +58,7 @@ public class Book {
 
     public String getDetailsLong() {
         // TODO: implementation here
+    	// This method return all the details of a book
         return "ID " + id
         		+ "\nTitle " + title
         		+ "\nAuthor " + author
@@ -71,6 +72,7 @@ public class Book {
     
     public String getStatus() {
         // TODO: implementation here
+    	// This method checks if the book has a loan or not 
         if (loan == null) {
         	return "Available";
         } else {

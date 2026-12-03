@@ -8,13 +8,13 @@ import java.time.LocalDate;
 public class ShowBook implements Command {
 	private final int id;
 	public ShowBook(int id) {
-		this.id = id;
+		this.id = id;// This saves the book ID that is entered by the user
 	}
 	
 	@Override
 	public void execute(Library library, LocalDate currentDate) throws LibraryException {
-		Book book = library.getBookByID(id);
-		System.out.println(book.getDetailsLong());
+		Book book = library.getBookByID(id);// This uses the ID of the book to find the book
+		System.out.println(book.getDetailsLong());// This uses the method from book to show all the details of the chosen book
 	}
 
 }
