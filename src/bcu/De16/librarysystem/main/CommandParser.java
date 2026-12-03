@@ -6,6 +6,7 @@ import java.io.InputStreamReader;
 import java.util.*;
 
 import bcu.De16.librarysystem.commands.AddBook;
+import bcu.De16.librarysystem.commands.AddPatron;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.commands.Help;
 import bcu.De16.librarysystem.commands.ListBooks;

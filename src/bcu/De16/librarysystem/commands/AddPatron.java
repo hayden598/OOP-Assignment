@@ -2,6 +2,7 @@ package bcu.De16.librarysystem.commands;
 
 import bcu.De16.librarysystem.main.LibraryException;
 import bcu.De16.librarysystem.model.Library;
+import bcu.De16.librarysystem.model.Patron;
 
 import java.time.LocalDate;
 
@@ -18,10 +19,10 @@ public class AddPatron implements Command {
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         // TODO: implementation here
-        if (name == null || name.isBlank()) {
+        if (name == null || name.trim().isEmpty()) {
             throw new LibraryException("Patron name cannot be blank.");
         }
-        if (phone == null || phone.isBlank()) {
+        if (phone == null || phone.trim().isEmpty()) {
             throw new LibraryException("Patron phone number cannot be blank.");
         }
 
