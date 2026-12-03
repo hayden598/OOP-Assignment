@@ -31,6 +31,10 @@ public class Library {
         return null;
     }
 
+    public Map<Integer, Patron> getPatrons() {
+        return Collections.unmodifiableMap(patrons);
+    }
+
     public void addBook(Book book) {
         if (books.containsKey(book.getId())) {
             throw new IllegalArgumentException("Duplicate book ID.");
@@ -40,6 +44,13 @@ public class Library {
 
     public void addPatron(Patron patron) {
         // TODO: implementation here
+        if (patron == null) {
+            throw new IllegalArgumentException("Patron cannot be null.");
+        }
+        if (patrons.containsKey(patron.getId())) {
+            throw new IllegalArgumentException("Duplicate patron ID.");
+        }
+        patrons.put(patron.getId(), patron);
     }
 }
  
