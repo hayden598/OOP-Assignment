@@ -58,7 +58,7 @@ public class Book {
 
     public String getDetailsLong() {
         // TODO: implementation here
-    	// This method return all the details of a book
+    	// This method return all the details of a book 
         return "ID " + id
         		+ "\nTitle " + title
         		+ "\nAuthor " + author

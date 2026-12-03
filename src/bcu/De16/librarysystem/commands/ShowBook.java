@@ -8,7 +8,7 @@ import java.time.LocalDate;
 public class ShowBook implements Command {
 	private final int id;
 	public ShowBook(int id) {
-		this.id = id;// This saves the book ID that is entered by the user
+		this.id = id;// This saves the book ID that is entered by the user 
 	}
 	
 	@Override
