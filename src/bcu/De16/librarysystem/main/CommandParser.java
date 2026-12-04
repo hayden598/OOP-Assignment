@@ -7,6 +7,9 @@ import java.util.*;
 
 import bcu.De16.librarysystem.commands.AddBook;
 import bcu.De16.librarysystem.commands.AddPatron;
+import bcu.De16.librarysystem.commands.ShowPatron;
+import bcu.De16.librarysystem.commands.ShowBook;
+import bcu.De16.librarysystem.commands.ListPatrons;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.commands.Help;
 import bcu.De16.librarysystem.commands.ListBooks;
@@ -44,6 +47,7 @@ public class CommandParser {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
+                	return new ListPatrons();
                      
                 } else if (line.equals("help")) {
                     return new Help();
@@ -52,6 +56,7 @@ public class CommandParser {
                 int id = Integer.parseInt(parts[1]);
 
                 if (cmd.equals("showbook")) {
+                	return new ShowBook(id);
                     
                 } else if (cmd.equals("showpatron")) {
                     return new ShowPatron(id);
