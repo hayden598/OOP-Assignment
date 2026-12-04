@@ -10,6 +10,7 @@ import bcu.De16.librarysystem.commands.AddPatron;
 import bcu.De16.librarysystem.commands.ShowPatron;
 import bcu.De16.librarysystem.commands.ShowBook;
 import bcu.De16.librarysystem.commands.ListPatrons;
+import bcu.De16.librarysystem.commands.ReturnBook;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.commands.Help;
 import bcu.De16.librarysystem.commands.ListBooks;
@@ -70,6 +71,7 @@ public class CommandParser {
                 } else if (cmd.equals("renew")) {
                     
                 } else if (cmd.equals("return")) {
+                	return new ReturnBook(patronID, bookID);
                     
                 }
             }

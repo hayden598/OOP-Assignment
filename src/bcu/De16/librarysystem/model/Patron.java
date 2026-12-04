@@ -46,6 +46,11 @@ public class Patron {
 
     public void returnBook(Book book) throws LibraryException {
         // TODO: implementation here
+    	if (!books.contains(book)) {
+    		throw new LibraryException("This book has not been borrowed");
+    	}
+    	books.remove(book);
+    	book.returnToLibrary();
     }
     
     public void addBook(Book book) {
