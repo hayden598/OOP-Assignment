@@ -31,7 +31,13 @@ public class CommandParser {
                 
                 return new AddBook(title, author, publicationYear);
             } else if (cmd.equals("addpatron")) {
-                
+                BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+                System.out.print("Name: ");
+                String name = br.readLine();
+                System.out.print("Phone: ");
+                String phone = br.readLine();
+
+                return new AddPatron(name, phone);
             } else if (cmd.equals("loadgui")) {
                 return new LoadGUI();
             } else if (parts.length == 1) {
@@ -48,7 +54,7 @@ public class CommandParser {
                 if (cmd.equals("showbook")) {
                     
                 } else if (cmd.equals("showpatron")) {
-                    
+                    return new ShowPatron(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);
