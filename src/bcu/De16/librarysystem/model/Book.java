@@ -82,11 +82,18 @@ public class Book {
 
     public LocalDate getDueDate() {
         // TODO: implementation here
-        return null;
+		if (loan == null) {
+            return null;
+        }
+        return loan.getDueDate();
     }
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
+		if (loan == null) {
+            throw new LibraryException("Book is not currently on loan.");
+        }
+        loan.setDueDate(dueDate);
     }
 
     public Loan getLoan() {
