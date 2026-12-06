@@ -38,10 +38,17 @@ public class Patron {
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
+        if (book == null) {
+        throw new LibraryException("Book cannot be null.");
+    }
+    if (!books.contains(book)) {
+        books.add(book);
+    }
     }
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
+        
     }
 
     public void returnBook(Book book) throws LibraryException {
@@ -55,6 +62,9 @@ public class Patron {
     
     public void addBook(Book book) {
         // TODO: implementation here
+        if (book != null && !books.contains(book)) {
+        books.add(book);
+    }
     }
 }
  
