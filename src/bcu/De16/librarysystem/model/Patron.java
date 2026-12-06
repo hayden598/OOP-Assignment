@@ -48,7 +48,12 @@ public class Patron {
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
-        
+        if (book == null) {
+        throw new LibraryException("Book cannot be null.");
+    }
+    if (!books.contains(book)) {
+        throw new LibraryException("Patron does not have this book on loan.");
+    }
     }
 
     public void returnBook(Book book) throws LibraryException {
