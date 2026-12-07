@@ -2,8 +2,13 @@ package bcu.De16.librarysystem.data;
 
 import bcu.De16.librarysystem.main.LibraryException;
 import bcu.De16.librarysystem.model.Library;
+import bcu.De16.librarysystem.model.Patron;
 
 import java.io.IOException;
+import java.util.Scanner;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
 
 public class PatronDataManager implements DataManager {
 
@@ -12,11 +17,28 @@ public class PatronDataManager implements DataManager {
     @Override
     public void loadData(Library library) throws IOException, LibraryException {
         // TODO: implementation here
+    	try (Scanner sc = new Scanner(new File(RESOURCE))) {
+    		while (sc.hasNextLine()) {
+    			String[] properties = sc.nextLine().split(SEPARATOR, -1);
+    			int id = Integer.parseInt(properties[0]);
+    			String name = properties[1];
+    			String phone = properties[2];
+    			Patron patron = new Patron(id, name, phone);
+    			library.addPatron(patron);
+    		}
+    	}
     }
 
     @Override
     public void storeData(Library library) throws IOException {
         // TODO: implementation here
+    	try (PrintWriter out = new PrintWriter(new FileWriter(RESOURCE))) {
+    		for (Patron patron : library.getPatrons().values()) {
+    			out.print(patron.getId() + SEPARATOR);
+    			out.print(patron.getName() + SEPARATOR);
+    			out.println(patron.getPhone());
+    		}
+    	}
     }
 }
  

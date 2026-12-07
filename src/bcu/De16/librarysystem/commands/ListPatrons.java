@@ -3,6 +3,7 @@ package bcu.De16.librarysystem.commands;
 import bcu.De16.librarysystem.main.LibraryException;
 import bcu.De16.librarysystem.model.Library;
 import bcu.De16.librarysystem.model.Patron;
+import bcu.De16.librarysystem.model.Book;
 import java.time.LocalDate;
 
 public class ListPatrons implements Command {
@@ -16,7 +17,15 @@ public class ListPatrons implements Command {
 			System.out.println("Patron ID " + patron.getId());
 			System.out.println("Name " + patron.getName());
 			System.out.println("Phone " + patron.getPhone());
-			System.out.println("Borrowed books " + patron.getBooks());
+			System.out.print("Borrowed books ");
+			if (patron.getBooks().isEmpty()) {
+				System.out.println("none");
+			} else {
+				for (Book book : patron.getBooks()) {
+					System.out.print(book.getTitle());
+				}
+				System.out.println();
+			}
 		}
 	}
 

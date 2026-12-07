@@ -11,6 +11,8 @@ import bcu.De16.librarysystem.commands.ShowPatron;
 import bcu.De16.librarysystem.commands.ShowBook;
 import bcu.De16.librarysystem.commands.ListPatrons;
 import bcu.De16.librarysystem.commands.ReturnBook;
+import bcu.De16.librarysystem.commands.BorrowBook;
+import bcu.De16.librarysystem.commands.RenewBook;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.commands.Help;
 import bcu.De16.librarysystem.commands.ListBooks;
@@ -67,8 +69,10 @@ public class CommandParser {
                 int bookID = Integer.parseInt(parts[2]);
 
                 if (cmd.equals("borrow")) {
+                	return new BorrowBook(patronID, bookID);
                     
                 } else if (cmd.equals("renew")) {
+                	return new RenewBook(patronID, bookID);
                     
                 } else if (cmd.equals("return")) {
                 	return new ReturnBook(patronID, bookID);

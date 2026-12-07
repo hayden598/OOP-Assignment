@@ -8,12 +8,12 @@ import bcu.De16.librarysystem.model.Patron;
 
 import java.time.LocalDate;
 
-public class Borrow implements Command {
+public class BorrowBook implements Command {
 
     private final int patronId;
     private final int bookId;
 
-    public Borrow(int patronId, int bookId) {
+    public BorrowBook(int patronId, int bookId) {
         this.patronId = patronId;
         this.bookId = bookId;
     }

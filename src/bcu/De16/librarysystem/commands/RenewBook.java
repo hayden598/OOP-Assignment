@@ -8,12 +8,12 @@ import bcu.De16.librarysystem.model.Patron;
 
 import java.time.LocalDate;
 
-public class Renew implements Command {
+public class RenewBook implements Command {
 
     private final int patronId;
     private final int bookId;
 
-    public Renew(int patronId, int bookId) {
+    public RenewBook(int patronId, int bookId) {
         this.patronId = patronId;
         this.bookId = bookId;
     }
