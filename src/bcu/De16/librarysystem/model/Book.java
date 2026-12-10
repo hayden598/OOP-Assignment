@@ -2,6 +2,7 @@ package bcu.De16.librarysystem.model;
 
 import java.time.LocalDate;
 
+
 import bcu.De16.librarysystem.main.LibraryException;
 
 public class Book {
@@ -10,6 +11,7 @@ public class Book {
     private String title;
     private String author;
     private String publicationYear;
+    private String publisher;
 
     private Loan loan;
 
@@ -18,6 +20,7 @@ public class Book {
         this.title = title;
         this.author = author;
         this.publicationYear = publicationYear;
+        this.publisher = publisher;
     }
 
     public int getId() {
@@ -50,6 +53,14 @@ public class Book {
 
     public void setPublicationYear(String publicationYear) {
         this.publicationYear = publicationYear;
+    }
+    
+    public String getPublisher() {
+        return publisher;
+    }
+
+    public void setPublisher(String publisher) {
+        this.publisher = publisher;
     }
 	
     public String getDetailsShort() {
