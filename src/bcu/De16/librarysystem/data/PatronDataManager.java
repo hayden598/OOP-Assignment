@@ -23,7 +23,8 @@ public class PatronDataManager implements DataManager {
     			int id = Integer.parseInt(properties[0]);
     			String name = properties[1];
     			String phone = properties[2];
-    			Patron patron = new Patron(id, name, phone);
+    			String email = properties.length > 3 ? properties[3] : "";
+    			Patron patron = new Patron(id, name, phone, email);
     			library.addPatron(patron);
     		}
     	}
@@ -36,7 +37,7 @@ public class PatronDataManager implements DataManager {
     		for (Patron patron : library.getPatrons().values()) {
     			out.print(patron.getId() + SEPARATOR);
     			out.print(patron.getName() + SEPARATOR);
-    			out.println(patron.getPhone());
+    			out.println(patron.getPhone() + SEPARATOR + patron.getEmail());
     		}
     	}
     }

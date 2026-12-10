@@ -10,10 +10,16 @@ public class AddPatron implements Command {
 
     private final String name;
     private final String phone;
+    private final String email;
 
-    public AddPatron(String name, String phone) {
+    public AddPatron(String name, String phone, String email) {
         this.name = name;
         this.phone = phone;
+        this.email = email;
+    }
+    
+    public AddPatron(String name, String phone) {
+        this(name, phone, "");
     }
 
     @Override
@@ -25,9 +31,11 @@ public class AddPatron implements Command {
         if (phone == null || phone.trim().isEmpty()) {
             throw new LibraryException("Patron phone number cannot be blank.");
         }
+        
 
+        String safeEmail = email == null ? "" : email.trim();
         int nextId = getNextPatronId(library);
-        Patron patron = new Patron(nextId, name.trim(), phone.trim());
+        Patron patron = new Patron(nextId, name.trim(), phone.trim(), safeEmail);
         library.addPatron(patron);
 
         System.out.println("Patron #" + patron.getId() + " (" + patron.getName() + ") added.");

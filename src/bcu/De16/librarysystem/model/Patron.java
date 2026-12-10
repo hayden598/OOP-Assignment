@@ -11,6 +11,7 @@ public class Patron {
     private int id;
     private String name;
     private String phone;
+    private String email;
     private final List<Book> books = new ArrayList<>();
     
     // TODO: implement constructor here
@@ -18,6 +19,11 @@ public class Patron {
     	this.id = id;
     	this.name = name;
     	this.phone = phone;
+    	this.email = email;
+    }
+    
+    public Patron(int id, String name, String phone) {
+        this(id, name, phone, "");
     }
 
     public int getId() {
@@ -30,6 +36,14 @@ public class Patron {
 
     public String getPhone() {
         return phone;
+    }
+    
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public List<Book> getBooks() {
