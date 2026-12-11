@@ -17,10 +17,6 @@ public class AddPatron implements Command {
         this.phone = phone;
         this.email = email;
     }
-    
-    public AddPatron(String name, String phone) {
-        this(name, phone, "");
-    }
 
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {

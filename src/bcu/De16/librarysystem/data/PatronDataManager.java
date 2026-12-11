@@ -37,7 +37,8 @@ public class PatronDataManager implements DataManager {
     		for (Patron patron : library.getPatrons().values()) {
     			out.print(patron.getId() + SEPARATOR);
     			out.print(patron.getName() + SEPARATOR);
-    			out.println(patron.getPhone() + SEPARATOR + patron.getEmail());
+    			out.print(patron.getPhone() + SEPARATOR);
+    			out.println(patron.getEmail() + SEPARATOR);
     		}
     	}
     }

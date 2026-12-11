@@ -20,10 +20,6 @@ public class AddBook implements  Command {
         this.publisher = publisher;
     }
     
-    public AddBook(String title, String author, String publicationYear) {
-        this(title, author, publicationYear, "");
-    }
-    
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         int maxId = 0;

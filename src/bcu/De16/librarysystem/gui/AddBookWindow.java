@@ -24,6 +24,7 @@ public class AddBookWindow extends JFrame implements ActionListener {
     private JTextField titleText = new JTextField();
     private JTextField authText = new JTextField();
     private JTextField pubDateText = new JTextField();
+    private JTextField pubText = new JTextField();
 
     private JButton addBtn = new JButton("Add");
     private JButton cancelBtn = new JButton("Cancel");
@@ -55,6 +56,8 @@ public class AddBookWindow extends JFrame implements ActionListener {
         topPanel.add(authText);
         topPanel.add(new JLabel("Publishing Date : "));
         topPanel.add(pubDateText);
+        topPanel.add(new JLabel("Publisher : "));
+        topPanel.add(pubText);
 
         JPanel bottomPanel = new JPanel();
         bottomPanel.setLayout(new GridLayout(1, 3));
@@ -88,8 +91,9 @@ public class AddBookWindow extends JFrame implements ActionListener {
             String title = titleText.getText();
             String author = authText.getText();
             String publicationYear = pubDateText.getText();
+            String publisher = pubText.getText();
             // create and execute the AddBook Command
-            Command addBook = new AddBook(title, author, publicationYear);
+            Command addBook = new AddBook(title, author, publicationYear, publisher);
             addBook.execute(mw.getLibrary(), LocalDate.now());
             // refresh the view with the list of books
             mw.displayBooks();

@@ -24,6 +24,7 @@ public class ShowPatron implements Command {
         System.out.println("Patron #" + patron.getId());
         System.out.println("Name: " + patron.getName());
         System.out.println("Phone: " + patron.getPhone());
+        System.out.println("Email: " + patron.getEmail());
         System.out.println("Borrowed books (" + books.size() + "):");
 
         if (books.isEmpty()) {

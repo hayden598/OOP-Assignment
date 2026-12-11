@@ -15,7 +15,7 @@ public class Book {
 
     private Loan loan;
 
-    public Book(int id, String title, String author, String publicationYear) {
+    public Book(int id, String title, String author, String publicationYear, String publisher) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -74,6 +74,7 @@ public class Book {
         		+ "\nTitle " + title
         		+ "\nAuthor " + author
         		+ "\nPublication Year " + publicationYear
+        		+ "\nPublisher " + publisher
         		+ "\nStatus " + getStatus();
     }
     
