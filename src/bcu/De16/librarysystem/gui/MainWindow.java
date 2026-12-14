@@ -2,17 +2,25 @@ package bcu.De16.librarysystem.gui;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.UIManager;
 
+import bcu.De16.librarysystem.data.LibraryData;
+import bcu.De16.librarysystem.main.LibraryException;
 import bcu.De16.librarysystem.model.Book;
 import bcu.De16.librarysystem.model.Library;
+import bcu.De16.librarysystem.model.Patron;
 
 public class MainWindow extends JFrame implements ActionListener {
 
@@ -115,10 +123,10 @@ public class MainWindow extends JFrame implements ActionListener {
     }	
 
 /* Uncomment the following code to run the GUI version directly from the IDE */
-//    public static void main(String[] args) throws IOException, LibraryException {
-//        Library library = LibraryData.load();
-//        new MainWindow(library);			
-//    }
+    public static void main(String[] args) throws IOException, LibraryException {
+        Library library = LibraryData.load();
+        new MainWindow(library);			
+    }
 
 
 
@@ -143,6 +151,7 @@ public class MainWindow extends JFrame implements ActionListener {
             
             
         } else if (ae.getSource() == memView) {
+        	displayPatrons();
             
             
         } else if (ae.getSource() == memAdd) {
@@ -157,20 +166,77 @@ public class MainWindow extends JFrame implements ActionListener {
     public void displayBooks() {
         List<Book> booksList = library.getBooks();
         // headers for the table
-        String[] columns = new String[]{"Title", "Author", "Pub Date", "Status"};
+        String[] columns = new String[]{"ID", "Title", "Author", "Pub Date", "Publisher","Status"};
 
         Object[][] data = new Object[booksList.size()][6];
         for (int i = 0; i < booksList.size(); i++) {
             Book book = booksList.get(i);
-            data[i][0] = book.getTitle();
-            data[i][1] = book.getAuthor();
-            data[i][2] = book.getPublicationYear();
-            data[i][3] = book.getStatus();
+            data[i][0] = book.getId();
+            data[i][1] = book.getTitle();
+            data[i][2] = book.getAuthor();
+            data[i][3] = book.getPublicationYear();
+            data[i][4] = book.getPublisher();
+            data[i][5] = book.getStatus();
         }
 
         JTable table = new JTable(data, columns);
+        table.addMouseListener(new MouseAdapter() {
+        	@Override
+        	public void mouseClicked(MouseEvent e) {
+        		int row = table.getSelectedRow();
+        		if (row >= 0) {
+        			Book selectedBook = booksList.get(row);
+        			if (selectedBook.isOnLoan()) {
+        				Patron patron = selectedBook.getLoan().getPatron();
+        				String details =
+        						"Patron ID: " + patron.getId()
+        						+ "\nName: " + patron.getName()
+        						+ "\nPhone: " + patron.getPhone()
+        						+ "\nEmail: " + patron.getEmail();
+        				JOptionPane.showMessageDialog(MainWindow.this, details, "Patron details are borrowed", JOptionPane.INFORMATION_MESSAGE);
+        			}
+        		}
+        	}
+        });
         this.getContentPane().removeAll();
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
+        this.repaint();
+    }
+    public void displayPatrons() {
+    	List<Patron> patronsList = new ArrayList<>(library.getPatrons().values());
+    	String[] columns = {"ID", "Name", "Phone", "Email", "Books on loan"};
+    	Object[][] data = new Object[patronsList.size()][5];
+    	for (int i = 0; i < patronsList.size(); i++) {
+    		Patron patron = patronsList.get(i);
+    		data[i][0] = patron.getId();
+    		data[i][1] = patron.getName();
+    		data[i][2] = patron.getPhone();
+    		data[i][3] = patron.getEmail();
+    		data[i][4] = patron.getBooks().size();
+    	}
+    	JTable table = new JTable(data, columns);
+    	table.addMouseListener(new MouseAdapter() {
+    		@Override
+    		public void mouseClicked(MouseEvent e) {
+    			int row = table.getSelectedRow();
+    			if (row >= 0) {
+    				Patron selectedPatron = patronsList.get(row);
+    				if (!selectedPatron.getBooks().isEmpty()) {
+    					StringBuilder details = new StringBuilder();
+    					details.append("Borrowed Books:\n\n");
+    					for (Book book : selectedPatron.getBooks()) {
+    						details.append(book.getDetailsLong());
+    						details.append("\n\n");
+    					}
+    					JOptionPane.showMessageDialog(MainWindow.this, details.toString(), "Book details are borrowed", JOptionPane.INFORMATION_MESSAGE);
+    				}
+    			}
+    		}
+    	});
+    	this.getContentPane().removeAll();
+    	this.getContentPane().add(new JScrollPane(table));
+    	this.revalidate();
+    	this.repaint();
     }	
 }
