@@ -3,7 +3,7 @@ package bcu.De16.librarysystem.gui;
 import bcu.De16.librarysystem.commands.AddPatron;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.main.LibraryException;
-
+import bcu.De16.librarysystem.data.StorageManager;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -84,7 +84,9 @@ public class AddPatronWindow extends JFrame implements ActionListener {
             String email = emailText.getText();
 
             Command addPatron = new AddPatron(name, phone, email);
-            addPatron.execute(mw.getLibrary(), LocalDate.now());
+            StorageManager.executeAndPersist(mw.getLibrary(), addPatron, LocalDate.now());
+            mw.displayPatrons();
+            this.setVisible(false);
 
             mw.displayPatrons();
             this.setVisible(false);

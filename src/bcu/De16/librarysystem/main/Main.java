@@ -3,6 +3,7 @@ package bcu.De16.librarysystem.main;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.data.LibraryData;
 import bcu.De16.librarysystem.model.Library;
+import bcu.De16.librarysystem.data.StorageManager;
 
 import java.io.*;
 import java.time.LocalDate;
@@ -26,13 +27,35 @@ public class Main {
 
             try {
                 Command command = CommandParser.parse(line);
-                command.execute(library, LocalDate.now());                
+                if (isMutatingCommand(line)) {
+                    StorageManager.executeAndPersist(library, command, LocalDate.now());
+                } else {
+                    command.execute(library, LocalDate.now());
+                }
             } catch (LibraryException ex) {
                 System.out.println(ex.getMessage());
             }
         }
-        LibraryData.store(library);
+        try {
+            LibraryData.store(library);
+        } catch (IOException ioEx) {
+            System.out.println("Error: Failed to save data on exit (" + ioEx.getMessage() + ").");
+        }
         System.exit(0);
+    }
+    
+    private static boolean isMutatingCommand(String line) {
+        String cmd = line.trim().split("\\s+", 2)[0].toLowerCase();
+        switch (cmd) {
+            case "addbook":
+            case "addpatron":
+            case "borrow":
+            case "renew":
+            case "return":
+                return true;
+            default:
+                return false;
+        }
     }
 }
  
