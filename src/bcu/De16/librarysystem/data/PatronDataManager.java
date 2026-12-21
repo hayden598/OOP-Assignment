@@ -24,7 +24,9 @@ public class PatronDataManager implements DataManager {
     			String name = properties[1];
     			String phone = properties[2];
     			String email = properties.length > 3 ? properties[3] : "";
+    			boolean deleted = properties.length > 4 && Boolean.parseBoolean(properties[4]);
     			Patron patron = new Patron(id, name, phone, email);
+    			patron.setDeleted(deleted);
     			library.addPatron(patron);
     		}
     	}
@@ -38,7 +40,8 @@ public class PatronDataManager implements DataManager {
     			out.print(patron.getId() + SEPARATOR);
     			out.print(patron.getName() + SEPARATOR);
     			out.print(patron.getPhone() + SEPARATOR);
-    			out.println(patron.getEmail() + SEPARATOR);
+    			out.print(patron.getEmail() + SEPARATOR);
+    			out.println(patron.isDeleted());
     		}
     	}
     }

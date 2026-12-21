@@ -52,6 +52,8 @@ public class Main {
             case "borrow":
             case "renew":
             case "return":
+            case "deletebook":
+            case "deletepatron":
                 return true;
             default:
                 return false;

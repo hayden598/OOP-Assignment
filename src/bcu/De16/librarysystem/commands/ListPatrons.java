@@ -14,20 +14,21 @@ public class ListPatrons implements Command {
 			return;
 		}
 		for (Patron patron : library.getPatrons().values()) {
-			System.out.println("Patron ID " + patron.getId());
-			System.out.println("Name " + patron.getName());
-			System.out.println("Phone " + patron.getPhone());
-			System.out.println("Email " + patron.getEmail());
-			System.out.print("Borrowed books ");
-			if (patron.getBooks().isEmpty()) {
-				System.out.println("none");
-			} else {
-				for (Book book : patron.getBooks()) {
-					System.out.print(book.getTitle());
+			if (!patron.isDeleted()) { 
+				System.out.println("Patron ID " + patron.getId());
+				System.out.println("Name " + patron.getName());
+				System.out.println("Phone " + patron.getPhone());
+				System.out.println("Email " + patron.getEmail());
+				System.out.print("Borrowed books ");
+				if (patron.getBooks().isEmpty()) {
+					System.out.println("none");
+				} else {
+					for (Book book : patron.getBooks()) {
+						System.out.print(book.getTitle());
+					}
+					System.out.println();
 				}
-				System.out.println();
 			}
 		}
 	}
-
 }

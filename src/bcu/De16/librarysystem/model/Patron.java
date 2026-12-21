@@ -13,6 +13,7 @@ public class Patron {
     private String phone;
     private String email;
     private final List<Book> books = new ArrayList<>();
+    private boolean deleted = false;
     
     // TODO: implement constructor here
     public Patron(int id, String name, String phone, String email) {
@@ -44,6 +45,14 @@ public class Patron {
 
     public List<Book> getBooks() {
         return books;
+    }
+    
+    public boolean isDeleted() {
+    	return deleted;
+    }
+    
+    public void setDeleted(boolean deleted) {
+    	this.deleted = deleted;
     }
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {

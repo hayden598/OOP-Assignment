@@ -164,7 +164,12 @@ public class MainWindow extends JFrame implements ActionListener {
     }
 
     public void displayBooks() {
-        List<Book> booksList = library.getBooks();
+        List<Book> booksList = new ArrayList<>();
+        for (Book book : library.getBooks()) {
+        	if (!book.isDeleted()) {
+        		booksList.add(book);
+        	}
+        }
         // headers for the table
         String[] columns = new String[]{"ID", "Title", "Author", "Pub Date", "Publisher","Status"};
 
@@ -204,7 +209,12 @@ public class MainWindow extends JFrame implements ActionListener {
         this.repaint();
     }
     public void displayPatrons() {
-    	List<Patron> patronsList = new ArrayList<>(library.getPatrons().values());
+    	List<Patron> patronsList = new ArrayList<>();
+    	for (Patron patron : library.getPatrons().values()) {
+    		if (!patron.isDeleted()) {
+    			patronsList.add(patron);
+    		}
+    	}
     	String[] columns = {"ID", "Name", "Phone", "Email", "Books on loan"};
     	Object[][] data = new Object[patronsList.size()][5];
     	for (int i = 0; i < patronsList.size(); i++) {

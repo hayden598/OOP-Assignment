@@ -13,6 +13,8 @@ import bcu.De16.librarysystem.commands.ListPatrons;
 import bcu.De16.librarysystem.commands.ReturnBook;
 import bcu.De16.librarysystem.commands.BorrowBook;
 import bcu.De16.librarysystem.commands.RenewBook;
+import bcu.De16.librarysystem.commands.DeleteBook;
+import bcu.De16.librarysystem.commands.DeletePatron;
 import bcu.De16.librarysystem.commands.Command;
 import bcu.De16.librarysystem.commands.Help;
 import bcu.De16.librarysystem.commands.ListBooks;
@@ -67,6 +69,10 @@ public class CommandParser {
                     
                 } else if (cmd.equals("showpatron")) {
                     return new ShowPatron(id);
+                } else if (cmd.equals("deletebook")) {
+                	return new DeleteBook(id);
+                } else if (cmd.equals("deletepatron")) {
+                	return new DeletePatron(id);
                 }
             } else if (parts.length == 3) {
                 int patronID = Integer.parseInt(parts[1]);

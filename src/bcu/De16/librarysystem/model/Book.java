@@ -12,8 +12,8 @@ public class Book {
     private String author;
     private String publicationYear;
     private String publisher;
-
     private Loan loan;
+    private boolean deleted = false;
 
     public Book(int id, String title, String author, String publicationYear, String publisher) {
         this.id = id;
@@ -61,6 +61,14 @@ public class Book {
 
     public void setPublisher(String publisher) {
         this.publisher = publisher;
+    }
+    
+    public boolean isDeleted() {
+    	return deleted;
+    }
+    
+    public void setDeleted(boolean deleted) {
+    	this.deleted = deleted;
     }
 	
     public String getDetailsShort() {
