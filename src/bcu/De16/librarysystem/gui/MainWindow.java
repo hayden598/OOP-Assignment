@@ -142,7 +142,7 @@ public class MainWindow extends JFrame implements ActionListener {
             new AddBookWindow(this);
             
         } else if (ae.getSource() == booksDel) {
-            
+        	deleteBookFromGui();
             
         } else if (ae.getSource() == booksIssue) {
             
@@ -158,20 +158,177 @@ public class MainWindow extends JFrame implements ActionListener {
             new AddPatronWindow(this);
             
         } else if (ae.getSource() == memDel) {
+        	deletePatronFromGui();
             
-            
+        }
+    }
+    
+    /**
+     * Asks the user for a book ID and soft deletes that book from the GUI
+     * <p>
+     * Rejects books that are already deleted or are on loan. Saves changes via {@link LibraryData#store(Library)}
+     *  and shows error dialogue if writing fails
+     */
+    private void deleteBookFromGui() {
+        String input = JOptionPane.showInputDialog(
+                this,
+                "Enter Book ID to delete:",
+                "Delete Book",
+                JOptionPane.QUESTION_MESSAGE
+        );
+        if (input == null) {
+            return;
+        }
+
+        int bookId;
+        try {
+            bookId = Integer.parseInt(input.trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a valid numeric Book ID.",
+                    "Input Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            Book book = library.getBookByID(bookId);
+            if (book.isDeleted()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Book #" + bookId + " is already deleted.",
+                        "Delete Failed",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+                return;
+            }
+            if (book.isOnLoan() || book.getLoan() != null) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Cannot delete Book #" + bookId + " while it is on loan.",
+                        "Delete Failed",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            boolean previousDeleted = book.isDeleted();
+            book.setDeleted(true);
+
+            try {
+                LibraryData.store(library);
+            } catch (IOException ioEx) {
+                book.setDeleted(previousDeleted);
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Failed to save changes; rollback applied.\n" + ioEx.getMessage(),
+                        "Storage Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            displayBooks();
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Book #" + bookId + " marked as deleted.",
+                    "Book Deleted",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } catch (LibraryException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    /**
+     * Asks the user for a patron ID and soft deletes that patron from the GUI
+     * <p>
+     * Rejects patrons that are already deleted or have books that are on loan. Saves changes via {@link LibraryData#store(Library)}
+     *  and shows error dialogue if writing fails
+     */
+    private void deletePatronFromGui() {
+        String input = JOptionPane.showInputDialog(
+                this,
+                "Enter Patron ID to delete:",
+                "Delete Patron",
+                JOptionPane.QUESTION_MESSAGE
+        );
+        if (input == null) {
+            return;
+        }
+
+        int patronId;
+        try {
+            patronId = Integer.parseInt(input.trim());
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please enter a valid numeric Patron ID.",
+                    "Input Error",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        try {
+            Patron patron = library.getPatronByID(patronId);
+            if (patron.isDeleted()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Patron #" + patronId + " is already deleted.",
+                        "Delete Failed",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+                return;
+            }
+            if (!patron.getBooks().isEmpty()) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Cannot delete Patron #" + patronId + " while they have books on loan.",
+                        "Delete Failed",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            boolean previousDeleted = patron.isDeleted();
+            patron.setDeleted(true);
+
+            try {
+                LibraryData.store(library);
+            } catch (IOException ioEx) {
+                patron.setDeleted(previousDeleted);
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Failed to save changes; rollback applied.\n" + ioEx.getMessage(),
+                        "Storage Error",
+                        JOptionPane.ERROR_MESSAGE
+                );
+                return;
+            }
+
+            displayPatrons();
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Patron #" + patronId + " marked as deleted.",
+                    "Patron Deleted",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+        } catch (LibraryException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
     public void displayBooks() {
         List<Book> booksList = new ArrayList<>();
         for (Book book : library.getBooks()) {
-        	if (!book.isDeleted()) {
-        		booksList.add(book);
-        	}
+            if (!book.isDeleted()) {
+                booksList.add(book);
+            }
         }
-        // headers for the table
-        String[] columns = new String[]{"ID", "Title", "Author", "Pub Date", "Publisher","Status"};
+        String[] columns = new String[]{"ID", "Title", "Author", "Pub Date", "Publisher", "Status"};
 
         Object[][] data = new Object[booksList.size()][6];
         for (int i = 0; i < booksList.size(); i++) {
@@ -186,28 +343,35 @@ public class MainWindow extends JFrame implements ActionListener {
 
         JTable table = new JTable(data, columns);
         table.addMouseListener(new MouseAdapter() {
-        	@Override
-        	public void mouseClicked(MouseEvent e) {
-        		int row = table.getSelectedRow();
-        		if (row >= 0) {
-        			Book selectedBook = booksList.get(row);
-        			if (selectedBook.isOnLoan()) {
-        				Patron patron = selectedBook.getLoan().getPatron();
-        				String details =
-        						"Patron ID: " + patron.getId()
-        						+ "\nName: " + patron.getName()
-        						+ "\nPhone: " + patron.getPhone()
-        						+ "\nEmail: " + patron.getEmail();
-        				JOptionPane.showMessageDialog(MainWindow.this, details, "Patron details are borrowed", JOptionPane.INFORMATION_MESSAGE);
-        			}
-        		}
-        	}
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int row = table.getSelectedRow();
+                if (row >= 0) {
+                    Book selectedBook = booksList.get(row);
+                    if (selectedBook.isOnLoan()) {
+                        Patron patron = selectedBook.getLoan().getPatron();
+                        String details =
+                                "Patron ID: " + patron.getId()
+                                + "\nName: " + patron.getName()
+                                + "\nPhone: " + patron.getPhone()
+                                + "\nEmail: " + patron.getEmail();
+                        JOptionPane.showMessageDialog(
+                                MainWindow.this,
+                                details,
+                                "Patron details are borrowed",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
+                }
+            }
         });
         this.getContentPane().removeAll();
         this.getContentPane().add(new JScrollPane(table));
         this.revalidate();
         this.repaint();
     }
+
+    
     public void displayPatrons() {
     	List<Patron> patronsList = new ArrayList<>();
     	for (Patron patron : library.getPatrons().values()) {

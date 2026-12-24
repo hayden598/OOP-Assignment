@@ -9,6 +9,8 @@ import bcu.De16.librarysystem.model.Patron;
 import java.time.LocalDate;
 
 public class BorrowBook implements Command {
+	
+	private static final int MAX_BOOKS_ON_LOAN = 2;
 
     private final int patronId;
     private final int bookId;
@@ -30,6 +32,18 @@ public class BorrowBook implements Command {
         if (book.getLoan() != null) {
             throw new LibraryException("Book #" + book.getId() + " is already on loan.");
         }
+        if (patron.isDeleted()) {
+            throw new LibraryException("Patron #" + patron.getId() + " has been deleted.");
+        }
+        if (book.isDeleted()) {
+            throw new LibraryException("Book #" + book.getId() + " has been deleted.");
+        }
+        
+        int activeLoans = countActiveLoans(patron);
+        if (activeLoans >= MAX_BOOKS_ON_LOAN) {
+            throw new LibraryException("Patron #" + patron.getId()
+                    + " has reached the maximum limit of " + MAX_BOOKS_ON_LOAN + " books on loan.");
+        }
 
         LocalDate startDate = currentDate;
         LocalDate dueDate = currentDate.plusDays(library.getLoanPeriod());
@@ -40,5 +54,15 @@ public class BorrowBook implements Command {
 
         System.out.println("Book #" + book.getId() + " (" + book.getTitle() + ") issued to Patron #"
                 + patron.getId() + " (" + patron.getName() + "), due " + dueDate + ".");
+    }
+    
+    private int countActiveLoans(Patron patron) {
+        int count = 0;
+        for (Book borrowed : patron.getBooks()) {
+            if (!borrowed.isDeleted()) {
+                count++;
+            }
+        }
+        return count;
     }
 }
